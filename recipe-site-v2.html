@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Recipe Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --ink: #1C1712;
+    --brown: #5C3D2E;
+    --terracotta: #C4622D;
+    --sage: #7A9E7E;
+    --gold: #D4A853;
+    --light-gold: #F0D9A8;
+    --border: #E8DDD0;
+    --shadow: rgba(92,61,46,0.12);
+    --blue: #4A7FA5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--cream); font-style: italic; }
+
+  .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+  .btn {
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary { background: var(--terracotta); color: white; }
+  .btn-primary:hover { background: #a84f23; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(250,247,242,0.3);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-ai {
+    background: linear-gradient(135deg, #7A9E7E, #5C8A61);
+    color: white;
+  }
+  .btn-ai:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-plan {
+    background: linear-gradient(135deg, #4A7FA5, #2E6088);
+    color: white;
+  }
+  .btn-plan:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* NAV PILLS */
+  .nav-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.8rem 2rem;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap;
+  }
+
+  .nav-pill {
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(250,247,242,0.6);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-pill:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-pill.active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+  /* HERO / SEARCH */
+  .hero {
+    background: var(--ink);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(196,98,45,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(122,158,126,0.1) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    line-height: 1.15;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p { color: rgba(250,247,242,0.55); font-size: 0.95rem; margin-bottom: 1.8rem; font-weight: 300; }
+
+  .search-bar {
+    display: flex;
+    max-width: 560px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .search-bar button {
+    padding: 0.8rem 1.2rem;
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .search-bar button:hover { background: #a84f23; }
+
+  /* PAGE SECTIONS */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* RECIPE CATEGORY TABS */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.2rem 2rem;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--brown);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .tab.active { background: var(--terracotta); border-color: var(--terracotta); color: white; }
+
+  /* MAIN */
+  main { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+  .recipe-count { font-size: 0.82rem; color: #888; font-weight: 300; }
+
+  /* RECIPE GRID */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.4rem;
+  }
+  .recipe-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+  .recipe-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px var(--shadow); }
+
+  .card-image {
+    height: 160px;
+    background: linear-gradient(135deg, var(--light-gold) 0%, #e8d5b0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .card-category-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    padding: 0.18rem 0.55rem;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-appetizer { background: var(--sage); color: white; }
+  .badge-entree { background: var(--terracotta); color: white; }
+  .badge-dessert { background: var(--gold); color: var(--ink); }
+
+  .card-body { padding: 1rem 1.1rem 1.2rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .card-meta { display: flex; gap: 0.8rem; font-size: 0.75rem; color: #888; margin-bottom: 0.6rem; flex-wrap: wrap; }
+  .card-preview { font-size: 0.8rem; color: #666; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; color: #aaa; }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #bbb; margin-bottom: 0.5rem; }
+  .empty-state p { font-size: 0.88rem; }
+
+  /* ========================
+     AI ASSISTANT PAGE
+  ======================== */
+  .ai-page { max-width: 760px; margin: 0 auto; padding: 2rem; }
+
+  .ai-page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .ai-page-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .ai-page-header p { color: #888; font-size: 0.92rem; }
+
+  .ai-suggest-prompts {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .suggest-chip {
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-size: 0.82rem;
+    color: var(--brown);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .suggest-chip:hover { border-color: var(--sage); background: #f0f8f1; color: var(--sage); }
+
+  .ai-chat-window {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 320px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .chat-msg {
+    display: flex;
+    gap: 0.8rem;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .chat-msg.user { flex-direction: row-reverse; }
+
+  .chat-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .chat-avatar.bot { background: var(--ink); color: var(--gold); }
+  .chat-avatar.user { background: var(--terracotta); color: white; }
+
+  .chat-bubble {
+    max-width: 82%;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .chat-bubble.bot { background: var(--cream); border: 1px solid var(--border); }
+  .chat-bubble.user { background: var(--terracotta); color: white; }
+
+  .chat-bubble .recipe-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--brown);
+    cursor: pointer;
+    margin: 0.15rem;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .chat-bubble .recipe-ref:hover { background: var(--cream); border-color: var(--terracotta); color: var(--terracotta); }
+
+  .chat-bubble ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+  .chat-bubble li { margin-bottom: 0.25rem; }
+
+  .chat-input-row {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .chat-input-row input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input-row input:focus { border-color: var(--sage); }
+  .chat-input-row button {
+    padding: 0.75rem 1.3rem;
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .chat-input-row button:hover { background: #5C8A61; }
+  .chat-input-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 0.5rem; }
+  .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; animation: typingBounce 1.2s ease infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); background: var(--sage); } }
+
+  /* ========================
+     MEAL PLANNER PAGE
+  ======================== */
+  .planner-page { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .planner-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .planner-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+  }
+  .planner-header p { color: #888; font-size: 0.88rem; margin-top: 0.25rem; }
+
+  .planner-controls {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .planner-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .planner-week-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .planner-week-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .planner-day-col {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .planner-day-col:hover { box-shadow: 0 4px 16px var(--shadow); }
+
+  .day-header {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .day-meals { padding: 0.5rem; }
+
+  .meal-slot {
+    border-radius: 5px;
+    padding: 0.4rem 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+  .meal-slot-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    opacity: 0.65;
+    margin-bottom: 0.15rem;
+  }
+  .meal-slot-name {
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .meal-slot-name:hover { text-decoration: underline; color: var(--terracotta); }
+
+  .meal-slot.breakfast { background: #fff8f0; border-left: 3px solid var(--gold); }
+  .meal-slot.lunch { background: #f0f8f1; border-left: 3px solid var(--sage); }
+  .meal-slot.dinner { background: #fdf2ec; border-left: 3px solid var(--terracotta); }
+
+  .meal-slot.empty {
+    background: var(--cream);
+    border: 1.5px dashed var(--border);
+    color: #bbb;
+    font-size: 0.72rem;
+    text-align: center;
+    cursor: pointer;
+  }
+  .meal-slot.empty:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .planner-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #bbb;
+  }
+  .planner-empty .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .planner-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #ccc; margin-bottom: 0.5rem; }
+
+  .planner-ai-status {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+  }
+
+  .planner-options {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.2rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    align-items: center;
+  }
+  .planner-options label { font-size: 0.85rem; font-weight: 500; color: var(--brown); margin-right: 0.25rem; }
+
+  .planner-options select, .planner-options input[type="text"] {
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    outline: none;
+    background: white;
+  }
+  .planner-options select:focus, .planner-options input[type="text"]:focus { border-color: var(--blue); }
+
+  .planner-summary {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #444;
+  }
+  .planner-summary h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  /* MODALS */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,23,18,0.75);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal {
+    background: white;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 720px;
+    padding: 2.2rem;
+    position: relative;
+    margin: auto;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--cream);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brown);
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--border); }
+
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 0.3rem; padding-right: 2rem; }
+  .modal-meta { display: flex; gap: 1rem; color: #888; font-size: 0.83rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .modal-divider { border: none; border-top: 1px solid var(--border); margin: 1.3rem 0; }
+
+  .recipe-section-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--brown); margin-bottom: 0.7rem; }
+  .ingredients-list { list-style: none; margin-bottom: 0.5rem; }
+  .ingredients-list li { padding: 0.35rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; display: flex; align-items: center; gap: 0.6rem; }
+  .ingredients-list li::before { content: '·'; color: var(--terracotta); font-size: 1.2rem; flex-shrink: 0; }
+
+  .steps-list { list-style: none; }
+  .steps-list li { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.88rem; line-height: 1.6; }
+  .step-number { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; margin-top: 0.1rem; }
+
+  /* UPLOAD MODAL STYLES */
+  .upload-tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 1.4rem; }
+  .upload-tab { flex: 1; padding: 0.55rem; text-align: center; font-size: 0.83rem; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--brown); font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .upload-tab.active { background: var(--ink); color: var(--gold); }
+
+  .upload-panel { display: none; }
+  .upload-panel.active { display: block; }
+
+  .drop-zone {
+    border: 2px dashed var(--border); border-radius: 8px; padding: 2rem; text-align: center;
+    cursor: pointer; transition: all 0.2s; background: var(--cream);
+  }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: var(--terracotta); background: #fdf6f2; }
+  .drop-zone .icon { font-size: 2.2rem; margin-bottom: 0.7rem; }
+  .drop-zone p { font-size: 0.88rem; color: #888; margin-bottom: 0.3rem; }
+  .drop-zone .browse { color: var(--terracotta); font-weight: 500; cursor: pointer; text-decoration: underline; }
+  .drop-zone input { display: none; }
+
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: 0.83rem; font-weight: 500; color: var(--brown); margin-bottom: 0.35rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.6rem 0.85rem; border: 1.5px solid var(--border); border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--ink); background: white;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--terracotta); }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+  .ai-status { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 1rem; background: var(--cream); border-radius: 6px; border: 1px solid var(--border); font-size: 0.84rem; margin-bottom: 1rem; }
+  .spinner { width: 17px; height: 17px; border: 2px solid var(--border); border-top-color: var(--terracotta); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ai-status.success { background: #f0f8f1; border-color: #b5ddb9; }
+  .ai-status.error { background: #fdf2f2; border-color: #f5c2c7; color: #842029; }
+
+  .ingredient-input-row { display: flex; gap: 0.5rem; margin-bottom: 0.45rem; }
+  .ingredient-input-row input { flex: 1; }
+  .ingredient-input-row button, .step-input-row button { padding: 0.45rem 0.65rem; background: #fee; border: 1px solid #fcc; border-radius: 4px; cursor: pointer; color: #c33; font-size: 0.78rem; flex-shrink: 0; }
+
+  .step-input-row { display: flex; gap: 0.5rem; margin-bottom: 0.45rem; align-items: flex-start; }
+  .step-num-badge { width: 26px; height: 26px; background: var(--ink); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 0.4rem; }
+  .step-input-row textarea { flex: 1; min-height: 55px; }
+  .step-input-row button { margin-top: 0.4rem; }
+
+  .add-btn { background: none; border: 1.5px dashed var(--border); border-radius: 6px; width: 100%; padding: 0.45rem; color: #888; font-family: 'DM Sans', sans-serif; cursor: pointer; font-size: 0.83rem; transition: all 0.2s; margin-bottom: 0.8rem; }
+  .add-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .modal-footer { display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">The <span>Recipe Box</span></div>
+  <div class="header-actions">
+    <button class="btn btn-outline" onclick="openUploadModal('manual')">+ Manual Entry</button>
+    <button class="btn btn-primary" onclick="openUploadModal('ai')">✦ AI Upload</button>
+  </div>
+</header>
+
+<!-- NAV PILLS -->
+<div class="nav-pills">
+  <button class="nav-pill active" onclick="showPage('recipes', this)">📖 My Recipes</button>
+  <button class="nav-pill" onclick="showPage('assistant', this)">🍴 What's for Dinner?</button>
+  <button class="nav-pill" onclick="showPage('planner', this)">📅 Meal Planner</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-content">
+    <h1>Your <em>personal</em><br>recipe collection</h1>
+    <p>Every dish, beautifully organized.</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search recipes, ingredients…" oninput="handleSearch()">
+      <button>🔍</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECIPES PAGE ===================== -->
+<div class="page-section active" id="page-recipes">
+  <div class="tabs">
+    <button class="tab active" onclick="setCategory('all', this)">All Recipes</button>
+    <button class="tab" onclick="setCategory('appetizer', this)">🥗 Appetizers</button>
+    <button class="tab" onclick="setCategory('entree', this)">🍽 Entrées</button>
+    <button class="tab" onclick="setCategory('dessert', this)">🍰 Desserts</button>
+  </div>
+  <main>
+    <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">All Recipes</h2>
+      <span class="recipe-count" id="recipeCount"></span>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </main>
+</div>
+
+<!-- ===================== AI ASSISTANT PAGE ===================== -->
+<div class="page-section" id="page-assistant">
+  <div class="ai-page">
+    <div class="ai-page-header">
+      <h2>What should I make?</h2>
+      <p>Ask me anything — I'll suggest meals from <em>your</em> recipe collection.</p>
+    </div>
+
+    <div class="ai-suggest-prompts">
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">What's a quick weeknight dinner?</button>
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">I want something light and healthy</button>
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">Impress my guests tonight</button>
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">Something with pasta</button>
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">What can I make for dessert?</button>
+      <button class="suggest-chip" onclick="sendSuggestion(this.textContent)">Surprise me!</button>
+    </div>
+
+    <div class="ai-chat-window" id="chatWindow">
+      <div class="chat-msg">
+        <div class="chat-avatar bot">✦</div>
+        <div class="chat-bubble bot">
+          Hi! I'm your kitchen assistant. Tell me what you're in the mood for and I'll pick from your uploaded recipes. Try asking something like <em>"what's a good dinner for a cold evening?"</em> or just say <em>"surprise me!"</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="What are you in the mood for tonight?" onkeydown="if(event.key==='Enter') sendChat()">
+      <button id="chatSendBtn" onclick="sendChat()">Ask ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MEAL PLANNER PAGE ===================== -->
+<div class="page-section" id="page-planner">
+  <div class="planner-page">
+    <div class="planner-header">
+      <div>
+        <h2>Weekly Meal Planner</h2>
+        <p>AI-generated from your recipe collection</p>
+      </div>
+      <div class="planner-controls">
+        <button class="btn btn-plan" onclick="generateMealPlan()">✦ Generate This Week's Plan</button>
+        <button class="btn btn-outline" style="color:var(--brown); border-color:var(--border); background:white;" onclick="clearPlan()">Clear Plan</button>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="planner-options">
+      <label>Preferences:</label>
+      <input type="text" id="plannerPrefs" placeholder="e.g. no repeats, vegetarian on Wednesdays…" style="flex:1; min-width:180px;">
+      <label>Meals per day:</label>
+      <select id="mealsPerDay">
+        <option value="dinner">Dinner only</option>
+        <option value="lunch-dinner">Lunch + Dinner</option>
+        <option value="all" selected>Breakfast + Lunch + Dinner</option>
+      </select>
+    </div>
+
+    <div id="plannerStatus" style="display:none;"></div>
+    <div id="plannerGrid"></div>
+    <div id="plannerSummary" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===================== VIEW RECIPE MODAL ===================== -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('viewModal')">✕</button>
+    <div id="viewModalContent"></div>
+  </div>
+</div>
+
+<!-- ===================== ADD RECIPE MODAL ===================== -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addModal')">✕</button>
+    <h2 class="modal-title" style="margin-bottom:1.4rem;">Add Recipe</h2>
+
+    <div class="upload-tabs">
+      <button class="upload-tab active" id="tab-ai" onclick="switchUploadTab('ai')">✦ AI Upload</button>
+      <button class="upload-tab" id="tab-manual" onclick="switchUploadTab('manual')">✎ Manual Entry</button>
+    </div>
+
+    <div class="upload-panel active" id="panel-ai">
+      <div class="drop-zone" id="dropZone" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(event)">
+        <div class="icon">📄</div>
+        <p><strong>Drop a file here</strong> or <span class="browse">browse</span></p>
+        <p style="font-size:0.78rem;">PDF, JPEG, or PNG</p>
+      </div>
+      <div id="aiStatus" style="display:none; margin-top:1rem;"></div>
+    </div>
+
+    <div class="upload-panel" id="panel-manual"></div>
+
+    <div id="sharedForm" style="display:none;">
+      <div style="border-top:1px solid var(--border); margin: 1rem 0 1.2rem;"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Recipe Name *</label>
+          <input type="text" id="f-name" placeholder="e.g. Lemon Herb Chicken">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="f-category">
+            <option value="">Select…</option>
+            <option value="appetizer">Appetizer</option>
+            <option value="entree">Entrée</option>
+            <option value="dessert">Dessert</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prep Time</label>
+          <input type="text" id="f-prep" placeholder="e.g. 15 mins">
+        </div>
+        <div class="form-group">
+          <label>Cook Time</label>
+          <input type="text" id="f-cook" placeholder="e.g. 45 mins">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Servings</label>
+        <input type="text" id="f-servings" placeholder="e.g. 4 servings">
+      </div>
+
+      <div style="border-top:1px solid var(--border); margin: 1rem 0 1rem;"></div>
+      <div class="recipe-section-title">🥕 Ingredients</div>
+      <div id="ingredientsList"></div>
+      <button class="add-btn" onclick="addIngredientRow()">+ Add Ingredient</button>
+
+      <div class="recipe-section-title">👨‍🍳 Directions</div>
+      <div id="stepsList"></div>
+      <button class="add-btn" onclick="addStepRow()">+ Add Step</button>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" style="color:var(--brown); border-color:var(--border);" onclick="closeModal('addModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveRecipe()">Save Recipe</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+let recipes = JSON.parse(localStorage.getItem('recipebox_recipes') || '[]');
+let currentCategory = 'all';
+let currentSearch = '';
+let currentPlan = null;
+
+const categoryEmoji = { appetizer: '🥗', entree: '🍽', dessert: '🍰' };
+const categoryColors = { appetizer: 'badge-appetizer', entree: 'badge-entree', dessert: 'badge-dessert' };
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+function saveData() { localStorage.setItem('recipebox_recipes', JSON.stringify(recipes)); }
+
+// ============================================================
+// PAGE NAV
+// ============================================================
+function showPage(page, btn) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  btn.classList.add('active');
+
+  const hero = document.getElementById('heroSection');
+  if (page === 'recipes') {
+    hero.style.display = '';
+    document.querySelectorAll('.tabs').forEach(t => t.style.display = '');
+  } else {
+    hero.style.display = 'none';
+    document.querySelectorAll('.tabs').forEach(t => t.style.display = '');
+  }
+}
+
+// ============================================================
+// RECIPE GRID
+// ============================================================
+function renderGrid() {
+  const grid = document.getElementById('recipeGrid');
+  let filtered = recipes;
+
+  if (currentCategory !== 'all') filtered = filtered.filter(r => r.category === currentCategory);
+  if (currentSearch.trim()) {
+    const q = currentSearch.toLowerCase();
+    filtered = filtered.filter(r =>
+      r.name.toLowerCase().includes(q) ||
+      (r.ingredients || []).some(i => i.toLowerCase().includes(q))
+    );
+  }
+
+  document.getElementById('recipeCount').textContent = `${filtered.length} recipe${filtered.length !== 1 ? 's' : ''}`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state">
+      <div class="icon">${currentSearch ? '🔍' : '📖'}</div>
+      <h3>${currentSearch ? 'No recipes found' : 'No recipes yet'}</h3>
+      <p>${currentSearch ? 'Try a different search.' : 'Add your first recipe using the buttons above!'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(r => `
+    <div class="recipe-card" onclick="viewRecipe('${r.id}')">
+      <div class="card-image">
+        ${r.imageData ? `<img src="${r.imageData}" alt="${r.name}">` : categoryEmoji[r.category] || '🍴'}
+        <span class="card-category-badge ${categoryColors[r.category] || ''}">${r.category || 'other'}</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${r.name}</h3>
+        <div class="card-meta">
+          ${r.prep ? `<span>⏱ ${r.prep}</span>` : ''}
+          ${r.cook ? `<span>🔥 ${r.cook}</span>` : ''}
+          ${r.servings ? `<span>👥 ${r.servings}</span>` : ''}
+        </div>
+        <p class="card-preview">${(r.ingredients || []).slice(0,3).join(', ')}${(r.ingredients||[]).length > 3 ? '…' : ''}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function viewRecipe(id) {
+  const r = recipes.find(r => r.id === id);
+  if (!r) return;
+
+  document.getElementById('viewModalContent').innerHTML = `
+    ${r.imageData ? `<img src="${r.imageData}" style="width:100%;height:200px;object-fit:cover;border-radius:6px;margin-bottom:1.1rem;">` : ''}
+    <div style="margin-bottom:0.4rem;"><span class="card-category-badge ${categoryColors[r.category] || ''}" style="position:static;">${r.category || ''}</span></div>
+    <h2 class="modal-title">${r.name}</h2>
+    <div class="modal-meta">
+      ${r.prep ? `<span>⏱ Prep: ${r.prep}</span>` : ''}
+      ${r.cook ? `<span>🔥 Cook: ${r.cook}</span>` : ''}
+      ${r.servings ? `<span>👥 ${r.servings}</span>` : ''}
+    </div>
+    <hr class="modal-divider">
+    <div class="recipe-section-title">🥕 Ingredients</div>
+    <ul class="ingredients-list">${(r.ingredients||[]).map(i=>`<li>${i}</li>`).join('')}</ul>
+    <hr class="modal-divider">
+    <div class="recipe-section-title">👨‍🍳 Directions</div>
+    <ol class="steps-list">${(r.steps||[]).map((s,i)=>`<li><span class="step-number">${i+1}</span><span>${s}</span></li>`).join('')}</ol>
+    <div style="display:flex;justify-content:flex-end;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);">
+      <button class="btn" style="background:#fee;color:#c33;border:none;" onclick="deleteRecipe('${r.id}')">🗑 Delete Recipe</button>
+    </div>
+  `;
+  document.getElementById('viewModal').classList.add('open');
+}
+
+function deleteRecipe(id) {
+  if (!confirm('Delete this recipe?')) return;
+  recipes = recipes.filter(r => r.id !== id);
+  saveData();
+  closeModal('viewModal');
+  renderGrid();
+}
+
+function setCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const labels = { all:'All Recipes', appetizer:'Appetizers', entree:'Entrées', dessert:'Desserts' };
+  document.getElementById('sectionTitle').textContent = labels[cat] || cat;
+  renderGrid();
+}
+
+function handleSearch() {
+  currentSearch = document.getElementById('searchInput').value;
+  renderGrid();
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openUploadModal(mode) {
+  resetAddModal();
+  switchUploadTab(mode === 'manual' ? 'manual' : 'ai');
+  if (mode === 'manual') showSharedForm();
+  document.getElementById('addModal').classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+function switchUploadTab(tab) {
+  document.querySelectorAll('.upload-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.upload-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  if (tab === 'manual') showSharedForm();
+}
+
+function showSharedForm() {
+  const form = document.getElementById('sharedForm');
+  form.style.display = 'block';
+  if (!document.querySelector('#ingredientsList .ingredient-input-row')) {
+    addIngredientRow(); addIngredientRow(); addIngredientRow();
+  }
+  if (!document.querySelector('#stepsList .step-input-row')) {
+    addStepRow(); addStepRow();
+  }
+}
+
+function addIngredientRow(value = '') {
+  const div = document.createElement('div');
+  div.className = 'ingredient-input-row';
+  div.innerHTML = `<input type="text" placeholder="e.g. 2 cups flour" value="${value}">
+    <button onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('ingredientsList').appendChild(div);
+}
+
+function addStepRow(value = '') {
+  const list = document.getElementById('stepsList');
+  const num = list.querySelectorAll('.step-input-row').length + 1;
+  const div = document.createElement('div');
+  div.className = 'step-input-row';
+  div.innerHTML = `<span class="step-num-badge">${num}</span>
+    <textarea placeholder="Describe this step…">${value}</textarea>
+    <button onclick="this.parentElement.remove(); renumberSteps()">✕</button>`;
+  list.appendChild(div);
+}
+
+function renumberSteps() {
+  document.querySelectorAll('#stepsList .step-num-badge').forEach((b, i) => b.textContent = i + 1);
+}
+
+function resetAddModal() {
+  ['f-name','f-category','f-prep','f-cook','f-servings'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('ingredientsList').innerHTML = '';
+  document.getElementById('stepsList').innerHTML = '';
+  document.getElementById('sharedForm').style.display = 'none';
+  document.getElementById('aiStatus').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+  window._uploadedImageData = null;
+}
+
+function saveRecipe() {
+  const name = document.getElementById('f-name').value.trim();
+  const category = document.getElementById('f-category').value;
+  if (!name) { alert('Please enter a recipe name.'); return; }
+  if (!category) { alert('Please select a category.'); return; }
+
+  const ingredients = [...document.querySelectorAll('#ingredientsList .ingredient-input-row input')]
+    .map(i => i.value.trim()).filter(Boolean);
+  const steps = [...document.querySelectorAll('#stepsList .step-input-row textarea')]
+    .map(t => t.value.trim()).filter(Boolean);
+
+  const recipe = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+    name, category,
+    prep: document.getElementById('f-prep').value.trim(),
+    cook: document.getElementById('f-cook').value.trim(),
+    servings: document.getElementById('f-servings').value.trim(),
+    ingredients, steps,
+    imageData: window._uploadedImageData || null,
+    createdAt: Date.now()
+  };
+
+  recipes.unshift(recipe);
+  saveData();
+  closeModal('addModal');
+  renderGrid();
+}
+
+// ============================================================
+// FILE UPLOAD / AI EXTRACTION
+// ============================================================
+function dragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+function dragLeave(e) { document.getElementById('dropZone').classList.remove('drag-over'); }
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+}
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (file) processFile(file);
+}
+
+async function processFile(file) {
+  const allowed = ['application/pdf','image/jpeg','image/png'];
+  if (!allowed.includes(file.type)) { alert('Please upload a PDF, JPEG, or PNG file.'); return; }
+
+  const statusEl = document.getElementById('aiStatus');
+  statusEl.style.display = 'flex';
+  statusEl.className = 'ai-status';
+  statusEl.innerHTML = '<div class="spinner"></div><span>Analyzing file with AI…</span>';
+
+  const base64 = await fileToBase64(file);
+  const isPDF = file.type === 'application/pdf';
+  window._uploadedImageData = isPDF ? null : base64;
+
+  try {
+    const extracted = await extractRecipeFromFile(base64, file.type, isPDF);
+    statusEl.className = 'ai-status success';
+    statusEl.innerHTML = '✓ Recipe extracted — review and save below';
+    showSharedForm();
+
+    document.getElementById('f-name').value = extracted.name || '';
+    document.getElementById('f-category').value = extracted.category || '';
+    document.getElementById('f-prep').value = extracted.prep || '';
+    document.getElementById('f-cook').value = extracted.cook || '';
+    document.getElementById('f-servings').value = extracted.servings || '';
+
+    document.getElementById('ingredientsList').innerHTML = '';
+    (extracted.ingredients || []).forEach(i => addIngredientRow(i));
+    if (!(extracted.ingredients||[]).length) { addIngredientRow(); addIngredientRow(); }
+
+    document.getElementById('stepsList').innerHTML = '';
+    (extracted.steps || []).forEach(s => addStepRow(s));
+    if (!(extracted.steps||[]).length) { addStepRow(); addStepRow(); }
+
+  } catch (err) {
+    statusEl.className = 'ai-status error';
+    statusEl.innerHTML = '⚠ ' + (err.message || 'Could not extract recipe. Please fill in manually.');
+    showSharedForm();
+    addIngredientRow(); addIngredientRow(); addIngredientRow();
+    addStepRow(); addStepRow();
+  }
+}
+
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+async function callClaude(messages, maxTokens = 1200) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: maxTokens, messages })
+  });
+  if (!resp.ok) {
+    const e = await resp.json().catch(() => ({}));
+    throw new Error(e.error?.message || `API error ${resp.status}`);
+  }
+  const data = await resp.json();
+  return (data.content || []).map(b => b.text || '').join('').trim();
+}
+
+async function extractRecipeFromFile(base64, mediaType, isPDF) {
+  const contentBlock = isPDF
+    ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64 } }
+    : { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } };
+
+  const text = await callClaude([{
+    role: 'user',
+    content: [
+      contentBlock,
+      { type: 'text', text: `Extract the recipe from this file. Return ONLY a JSON object, no markdown, no fences:
+{"name":"...","category":"appetizer"|"entree"|"dessert","prep":"...","cook":"...","servings":"...","ingredients":["..."],"steps":["..."]}` }
+    ]
+  }]);
+  return JSON.parse(text.replace(/^```(?:json)?|```$/gm, '').trim());
+}
+
+// ============================================================
+// AI DINNER ASSISTANT
+// ============================================================
+let chatHistory = [];
+
+function sendSuggestion(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  input.value = '';
+  appendChatMsg('user', msg);
+  chatHistory.push({ role: 'user', content: msg });
+
+  const btn = document.getElementById('chatSendBtn');
+  btn.disabled = true;
+
+  // Typing indicator
+  const typingId = 'typing-' + Date.now();
+  const chatWin = document.getElementById('chatWindow');
+  chatWin.innerHTML += `<div class="chat-msg" id="${typingId}">
+    <div class="chat-avatar bot">✦</div>
+    <div class="chat-bubble bot"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+  </div>`;
+  chatWin.scrollTop = chatWin.scrollHeight;
+
+  try {
+    const recipeList = recipes.map(r =>
+      `ID:${r.id} | "${r.name}" | Category:${r.category} | Prep:${r.prep||'?'} | Cook:${r.cook||'?'} | Ingredients: ${(r.ingredients||[]).slice(0,5).join(', ')}`
+    ).join('\n');
+
+    const systemPrompt = `You are a warm, knowledgeable kitchen assistant. The user has a personal recipe collection. When they ask what to make, suggest 1-3 recipes FROM THEIR COLLECTION that best match their request.
+
+THEIR RECIPE COLLECTION:
+${recipeList || '(No recipes uploaded yet)'}
+
+RULES:
+- Only suggest recipes from the list above. Never invent recipes.
+- Reference recipes by their exact name.
+- Include the recipe ID in brackets like [ID:abc123] after each recipe name so the UI can link to it.
+- If the collection is empty, tell them to add some recipes first.
+- Keep your tone friendly, warm, and enthusiastic.
+- Be concise — 2-4 sentences max per suggestion.
+- End with a question or follow-up if helpful.`;
+
+    const messages = [
+      ...chatHistory.slice(-8),
+    ];
+
+    const response = await callClaude([
+      { role: 'user', content: systemPrompt + '\n\nUser: ' + msg }
+    ], 600);
+
+    document.getElementById(typingId)?.remove();
+
+    // Parse recipe references from response
+    const processed = processAssistantResponse(response);
+    chatHistory.push({ role: 'assistant', content: response });
+    appendChatMsg('bot', processed, true);
+
+  } catch (err) {
+    document.getElementById(typingId)?.remove();
+    appendChatMsg('bot', '⚠ Something went wrong. Please try again.');
+  }
+
+  btn.disabled = false;
+  chatWin.scrollTop = chatWin.scrollHeight;
+}
+
+function processAssistantResponse(text) {
+  // Convert [ID:xxx] references to clickable chips
+  return text.replace(/\[ID:([a-z0-9]+)\]/g, (match, id) => {
+    const r = recipes.find(r => r.id === id);
+    if (!r) return '';
+    return `<a class="recipe-ref" onclick="viewRecipeFromChat('${id}')">📋 ${r.name}</a>`;
+  });
+}
+
+function viewRecipeFromChat(id) {
+  viewRecipe(id);
+}
+
+function appendChatMsg(role, content, isHtml = false) {
+  const chatWin = document.getElementById('chatWindow');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.innerHTML = `
+    <div class="chat-avatar ${role}">${role === 'bot' ? '✦' : '👤'}</div>
+    <div class="chat-bubble ${role}">${isHtml ? content : escHtml(content)}</div>
+  `;
+  chatWin.appendChild(div);
+  chatWin.scrollTop = chatWin.scrollHeight;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================
+// MEAL PLANNER
+// ============================================================
+async function generateMealPlan() {
+  if (recipes.length < 3) {
+    alert('Please add at least 3 recipes to your collection before generating a meal plan!');
+    return;
+  }
+
+  const mealsPerDay = document.getElementById('mealsPerDay').value;
+  const prefs = document.getElementById('plannerPrefs').value.trim();
+
+  const statusEl = document.getElementById('plannerStatus');
+  statusEl.style.display = 'flex';
+  statusEl.className = 'planner-ai-status';
+  statusEl.innerHTML = '<div class="spinner"></div><span>Generating your personalized meal plan…</span>';
+
+  document.getElementById('plannerGrid').innerHTML = '';
+  document.getElementById('plannerSummary').style.display = 'none';
+
+  const mealSlots = {
+    'dinner': ['dinner'],
+    'lunch-dinner': ['lunch','dinner'],
+    'all': ['breakfast','lunch','dinner']
+  }[mealsPerDay] || ['dinner'];
+
+  const recipeList = recipes.map(r =>
+    `ID:${r.id} | "${r.name}" | Category:${r.category} | Prep:${r.prep||'?'} | Cook:${r.cook||'?'}`
+  ).join('\n');
+
+  const prompt = `You are a meal planning expert. Create a full 7-day meal plan using ONLY the recipes from this collection.
+
+RECIPE COLLECTION:
+${recipeList}
+
+PLAN REQUIREMENTS:
+- Days: Monday through Sunday
+- Meal slots each day: ${mealSlots.join(', ')}
+- User preferences: ${prefs || 'none specified'}
+- Variety: avoid repeating the same recipe in the same slot across the week
+- For breakfast slots, if no breakfast-type recipes exist, you may use any recipe or say "flexible"
+- Use recipes that fit the meal type (entrees for dinner/lunch, etc)
+
+Return ONLY valid JSON, no markdown, no fences:
+{
+  "days": [
+    {
+      "day": "Monday",
+      ${mealSlots.map(m => `"${m}": {"id":"<recipeId or null>","name":"<recipe name or 'Flexible'>"}`).join(',\n      ')}
+    }
+  ],
+  "notes": "A brief 1-2 sentence summary about the week's plan"
+}`;
+
+  try {
+    const raw = await callClaude([{ role: 'user', content: prompt }], 1200);
+    const clean = raw.replace(/^```(?:json)?|```$/gm, '').trim();
+    const plan = JSON.parse(clean);
+    currentPlan = plan;
+
+    statusEl.style.display = 'none';
+    renderMealPlan(plan, mealSlots);
+
+  } catch (err) {
+    statusEl.className = 'planner-ai-status';
+    statusEl.innerHTML = '⚠ Could not generate plan. ' + (err.message || 'Please try again.');
+  }
+}
+
+function renderMealPlan(plan, mealSlots) {
+  const grid = document.getElementById('plannerGrid');
+
+  const mealColors = { breakfast: 'breakfast', lunch: 'lunch', dinner: 'dinner' };
+
+  grid.innerHTML = `<div class="planner-week-grid">
+    ${(plan.days || []).map((day, i) => `
+      <div class="planner-day-col">
+        <div class="day-header">${DAY_SHORT[i] || day.day}</div>
+        <div class="day-meals">
+          ${mealSlots.map(slot => {
+            const meal = day[slot];
+            if (!meal || !meal.name || meal.name === 'Flexible') {
+              return `<div class="meal-slot empty" onclick="openUploadModal('manual')">
+                <div class="meal-slot-label">${slot}</div>+ Add
+              </div>`;
+            }
+            const hasId = meal.id && recipes.find(r => r.id === meal.id);
+            return `<div class="meal-slot ${mealColors[slot] || 'dinner'}">
+              <div class="meal-slot-label">${slot}</div>
+              <div class="meal-slot-name" ${hasId ? `onclick="viewRecipe('${meal.id}')"` : ''}>${meal.name}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+
+  if (plan.notes) {
+    const summaryEl = document.getElementById('plannerSummary');
+    summaryEl.style.display = 'block';
+    summaryEl.innerHTML = `<div class="planner-summary">
+      <h4>✦ This Week's Plan</h4>
+      <p>${plan.notes}</p>
+    </div>`;
+  }
+}
+
+function clearPlan() {
+  currentPlan = null;
+  document.getElementById('plannerGrid').innerHTML = `
+    <div class="planner-empty">
+      <div class="icon">📅</div>
+      <h3>No plan yet</h3>
+      <p>Click "Generate This Week's Plan" to create your personalized schedule.</p>
+    </div>`;
+  document.getElementById('plannerSummary').style.display = 'none';
+  document.getElementById('plannerStatus').style.display = 'none';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+clearPlan();
+renderGrid();
+</script>
+</body>
+</html>
